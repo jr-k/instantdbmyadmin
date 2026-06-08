@@ -789,9 +789,14 @@ async function loadRows() {
   try {
     const rows = await api('GET', '/' + encodeURIComponent(state.currentTable));
     state.rows = Array.isArray(rows) ? rows : [];
+    const rowIds = new Set(state.rows.map(r => r.id));
+    for (const sid of [...state.selectedIds]) {
+      if (!rowIds.has(sid)) state.selectedIds.delete(sid);
+    }
   } catch (e) {
     toast('Error: ' + e.message, 'error');
     state.rows = [];
+    state.selectedIds.clear();
   } finally {
     state.loading = false; render();
   }
