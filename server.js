@@ -233,7 +233,7 @@ api.delete('/:table/:id', resolveConnection, async (req, res) => {
 app.use('/api', api);
 app.use(express.static(path.join(__dirname, 'public')));
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 4444;
 app.listen(PORT, () => {
   console.log(`instantdbmyadmin running at http://localhost:${PORT}`);
   if (envConnections.length) {

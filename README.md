@@ -4,6 +4,8 @@ A phpMyAdmin-style admin UI to browse and CRUD any [InstantDB](https://www.insta
 
 Single-page UI, zero build step, served by a tiny Express backend that wraps the InstantDB Admin SDK.
 
+![instantdbmyadmin screenshot](docs/screen.png)
+
 ## Features
 
 - Auto-discovers all entities (namespaces) from your app schema at load time

@@ -3,7 +3,7 @@ services:
     image: ghcr.io/${GH_OWNER:?set GH_OWNER (e.g. your-github-user-or-org)}/instantdbmyadmin:${IMAGE_TAG:-latest}
     container_name: instantdbmyadmin
     ports:
-      - "${PORT:-3001}:3001"
+      - "${PORT:-4444}:4444"
     env_file:
       - .env
     environment:
@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
     stop_signal: SIGTERM
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O-", "http://localhost:3001/"]
+      test: ["CMD", "wget", "-q", "-O-", "http://localhost:4444/"]
       interval: 30s
       timeout: 5s
       retries: 3

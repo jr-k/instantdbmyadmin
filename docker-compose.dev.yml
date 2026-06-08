@@ -5,7 +5,7 @@ services:
       target: dev
     container_name: instantdbmyadmin-dev
     ports:
-      - "${PORT:-3001}:3001"
+      - "${PORT:-4444}:4444"
     env_file:
       - .env
     environment:
